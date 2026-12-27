@@ -41,48 +41,6 @@ const SettingsSheetPage = lazy(() => import("@/pages/app/SettingsPage"));
 // (the AppRoutes entry), so both mount the same lazy chunk.
 const MarketplaceCreateSheetPage = lazy(() => import("@/pages/app/MarketplaceCreate"));
 
-// DEV-ONLY landing fan-out (`/__variants`). The ternary is what keeps it out of
-// production: Vite substitutes a literal `false` for `import.meta.env.DEV` in a
-// prod build, so Rollup drops the dead branch AND the dynamic import inside it,
-// taking the whole variants graph with it. Gating only the <Route> would not be
-// enough — a top-level `lazy(() => import(...))` is still a live reference, so
-// the chunk would be emitted and shipped even though nothing could route to it.
-// Verified on every build by `npm run guard:dev-only`
-// (scripts/check-dev-only-excluded.mjs, blocking in dev-push CI and lane:ship):
-// it scans dist/ for the route literal, TweaksPanel, the variant registry's own
-// copy, and per-variant chunk filenames, and fails naming what it found.
-const VariantsGallery = import.meta.env.DEV
-  ? lazy(() => import("@/pages/dev/VariantsPage"))
-  : null;
-const VariantSolo = import.meta.env.DEV
-  ? lazy(() => import("@/pages/dev/VariantsPage").then((m) => ({ default: m.VariantSolo })))
-  : null;
-
-// DEV-ONLY design tweak panel — same dead-branch shape as the variants routes
-// above, for the same reason: gating only the render site would leave a live
-// `lazy()` reference and ship the chunk. Vite substitutes a literal `false` for
-// import.meta.env.DEV in a prod build, so Rollup drops the branch, the dynamic
-// import, and the whole src/dev/tweaks graph with it.
-// VITE_DISABLE_TWEAKS: the floating trigger sits fixed bottom-right at z-[60]
-// and intercepts pointer events aimed at controls underneath it (message Send,
-// composer Post) — which breaks the Playwright e2e suite, whose dev server is
-// the one consumer that never wants the panel. Same env-flag shape as
-// VITE_E2E_AUTOLOGIN; unset in normal dev, so nothing changes for humans.
-// Browser-only: on the native shell (iOS/Android live-reload) the same fixed
-// trigger lands on top of BottomNav and there's no cheap way to move it out of
-// the thumb zone, so the panel is a desktop/browser dev tool only.
-// Temporarily off by default (2026-08-04, Ethan) — flip TWEAKS_ENABLED back to
-// true to bring the floating trigger back.
-const TWEAKS_ENABLED = false;
-
-const TweaksPanel =
-  TWEAKS_ENABLED &&
-  import.meta.env.DEV &&
-  import.meta.env.VITE_DISABLE_TWEAKS !== "1" &&
-  !Capacitor.isNativePlatform()
-    ? lazy(() => import("@/dev/tweaks/TweaksPanel"))
-    : null;
-
 /**
  * Where the previous page should be assumed to be when a mobile sheet route is
  * opened cold (deep link) with no tracked history — so there's always a page
@@ -962,17 +920,6 @@ export function RoutedApp({ onOpenSupportModal }: { onOpenSupportModal: () => vo
               account); outside AppLayout so a logged-out parent sees no app
               chrome and no login wall. */}
           <Route path="/checklist/shared/:token" element={<SharedChecklistPage />} />
-          {/* Dev-only landing fan-out. Outside AppLayout (no BottomNav / app
-              chrome), but still inside LayoutWrapper, so a variant is framed by
-              the REAL MarketingTopNav + MarketingFooter — which is deliberate:
-              the landing page ships with that nav, and judging a composition
-              without it would compare something that will never exist. */}
-          {VariantsGallery && VariantSolo && (
-            <>
-              <Route path="/__variants" element={<VariantsGallery />} />
-              <Route path="/__variants/:id" element={<VariantSolo />} />
-            </>
-          )}
           <Route element={<AppLayout />}>
             {isNative ? (
               <Route path="/" element={<LandingRoute />} />
@@ -1004,14 +951,6 @@ export function RoutedApp({ onOpenSupportModal }: { onOpenSupportModal: () => vo
               }
             />
           </Routes>
-        </Suspense>
-      )}
-      {/* Mounted outside the route table so its effect is visible on EVERY page,
-          which is the point — a tweak you can only see on one screen is not a
-          decision you can make. */}
-      {TweaksPanel && (
-        <Suspense fallback={null}>
-          <TweaksPanel />
         </Suspense>
       )}
     </Suspense>

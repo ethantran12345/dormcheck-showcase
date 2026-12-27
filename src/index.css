@@ -113,9 +113,8 @@
    TWEAKABLE TOKEN INDIRECTION (2026-07-31)
 
    These custom properties were promoted out of build-time constants so a value
-   can be changed at RUNTIME without rebuilding: the dev-only Tweaks panel
-   (src/dev/tweaks/, DEV-only, absent from production) writes them on :root and
-   the whole app re-renders through the same token layer it already used. There
+   can be changed at RUNTIME without rebuilding: writing them on :root makes
+   the whole app re-render through the same token layer it already used. There
    is no parallel styling path — every one of these is consumed by
    tailwind.config.ts or by the marketing token module, not by bespoke CSS.
 
