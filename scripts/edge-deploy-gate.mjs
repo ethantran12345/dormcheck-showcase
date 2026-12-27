@@ -10,7 +10,7 @@
  * bucket and records a one-year preservation clock (18 U.S.C. § 2258A(h), REPORT
  * Act). Deployed into a project where that bucket does not exist, every reject would
  * fail its quarantine copy and the caller would delete the object — detection with no
- * preservation path, the exact state the vault note calls a violation rather than a
+ * preservation path, the exact state the compliance note calls a violation rather than a
  * gap. Deployed alongside a delete-user-account that still purges by its own bucket
  * list, an uploader could delete their account and take quarantined material with
  * them. So this function is gated on three facts about the TARGET project, read

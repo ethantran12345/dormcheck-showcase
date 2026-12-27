@@ -1,9 +1,9 @@
 -- The private quarantine bucket and its preservation clock (BA-07,
--- docs/audits/backend-audit-2026-09-06.md; vault "CSAM Compliance Scope 2026-08-06").
+-- docs/audits/backend-audit-2026-09-06.md).
 --
 -- THE RULE. 18 U.S.C. § 2258A(h), as amended by the REPORT Act (signed 2024-05-07),
 -- treats a CyberTipline report as a request to preserve the reported content for
--- ONE YEAR (it was 90 days before the Act; the vault's legal page was corrected on
+-- ONE YEAR (it was 90 days before the Act; the legal notes page was corrected on
 -- 2026-08-06). Until this migration there was nowhere for flagged content to GO:
 -- moderate-image's reject path wrote an audit row and the caller deleted the object
 -- it had just uploaded. Turning detection on in that state would have destroyed the
@@ -23,7 +23,7 @@
 --     lengthens the hold). A path without a clock is refused by CHECK: a quarantined
 --     object with no retention date is exactly the state the statute forbids.
 --
--- WHAT THIS DOES NOT DO (deliberately, per the vault sequencing): hash matching,
+-- WHAT THIS DOES NOT DO (deliberately, per the planned sequencing): hash matching,
 -- NCMEC reporting, and a purge job. Nothing purges this bucket today; when a purge
 -- job exists it must honour preserve_until and is a separate decision.
 --
@@ -54,7 +54,7 @@ COMMENT ON COLUMN public.moderation_actions.preserve_until IS
   '18 U.S.C. § 2258A(h) as amended by the REPORT Act: a quarantined object must not be purged before this moment (one year from the reject). NULL only when quarantine_path is NULL.';
 
 -- First creation, so there is nothing to swap: add it only when absent (never DROP then
--- ADD as two bare statements — .claude/rules/supabase-backend.md).
+-- ADD as two bare statements — the backend rules).
 DO $$
 BEGIN
   IF NOT EXISTS (

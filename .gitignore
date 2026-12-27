@@ -113,8 +113,6 @@ ios/App/build/
 # Xcode per-user state (schemes, breakpoints - not shared)
 **/xcuserdata/
 
-# Claude Code per-user local settings
-.claude/settings.local.json
 public/e2e-route.txt
 .vercel
 
@@ -123,23 +121,3 @@ backups/
 
 # transient tenant-isolation test screenshots (kept in scratchpad, never the repo)
 tenant-*.png
-
-# screenshot-sweep decision boards (board-390.png, board-level-card.png, …) — same
-# class as tenant-*.png: regenerable artifacts of a sweep, written into the repo root.
-# Two of them sat untracked in the main worktree on 2026-08-03 and blocked a lane:ship
-# preflight, which reads any dirt in the main checkout as another writer's live work.
-board-*.png
-
-# screenshot sweeps (npm run sweep) — large, regenerable, and read live off disk
-# by Command Center's Taste tab. The PATH is a contract; the contents never ship.
-/.screenshots/
-
-# Impeccable state. design.json and config.json ARE tracked: config.json is the
-# SHARED detector config, so a waiver written there (e.g. the Fraunces
-# ignore-value) reaches CI and every other agent instead of dying on one laptop.
-# Anything machine-local — absolute paths into Ethan's personal vault — belongs
-# in config.local.json, which must never be committed: live lanes run
-# `git add -A`, which makes "merely untracked" not safe enough.
-.impeccable/config.local.json
-.impeccable/hook.cache.json
-.impeccable/hook.pending.json

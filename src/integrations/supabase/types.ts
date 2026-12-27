@@ -4553,7 +4553,7 @@ export type Database = {
       }
       // Hand-added ahead of the next full regen, matching what one would emit
       // (migration 20260924000000). types.ts deliberately lags prod — see
-      // .claude/rules/supabase-backend.md — so a batch regen would drag in
+      // the backend rules — so a batch regen would drag in
       // unrelated drift for one new RPC.
       service_completion_count: { Args: { p_user_id: string }; Returns: number }
       service_category_scope: { Args: { p_category: string }; Returns: string }

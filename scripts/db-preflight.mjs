@@ -7,7 +7,7 @@
  * Why this exists: nothing stopped an agent from applying a `drop column` / `truncate`
  * to prod on the strength of a verbal "backup's confirmed, go ahead." A verbal
  * confirmation is not evidence. This gate takes the backup timestamp from the Supabase
- * Management API — or it refuses. The rule (also in CLAUDE.md + the supabase-backend
+ * Management API — or it refuses. The rule (also in the backend
  * rule): the timestamp comes from the API, or the work stops.
  *
  * "Pending" = a migration the PROD DATABASE hasn't applied yet, from two sources:

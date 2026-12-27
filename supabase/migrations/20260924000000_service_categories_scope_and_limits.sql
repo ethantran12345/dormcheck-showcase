@@ -82,7 +82,7 @@ $$;
 -- ---------------------------------------------------------------------------
 -- 2. The category vocabulary — the full authorized set, as an equality
 -- ---------------------------------------------------------------------------
--- Per .claude/rules/supabase-backend.md: a re-added CHECK restates the EXACT
+-- Per the backend rules: a re-added CHECK restates the EXACT
 -- authorized set, never the historical union. The five values from
 -- 20260910000000 are gone on purpose and must not reappear here.
 ALTER TABLE public.marketplace_listings

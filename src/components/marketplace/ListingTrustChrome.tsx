@@ -13,7 +13,7 @@ export type StructuredField = {
 /**
  * The trust layer every marketplace card type shares.
  *
- * Spec: vault `dormcheck/Reviews Subleases Services PRD.md` §5 Phase 2 — "one
+ * Spec: product spec §5 Phase 2 — "one
  * trust layer, shared component. Verified badge, structured field block, report
  * action. Identical across all four types."
  *

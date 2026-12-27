@@ -59,7 +59,7 @@ export const TOURNAMENT = {
     "T1 varied density rhythm → hierarchy → mockup credibility → type discipline. " +
     "T2 varied proof placement → hero inventory realism → section rhythm → type " +
     "discipline, with the first three dimensions taken from named references in the " +
-    "strategy vault's Taste Library.",
+    "design reference library.",
   finalistsDoc: "docs/taste-finalists.md",
   rubricDoc: "docs/taste-rubric.md",
 } as const;
@@ -274,7 +274,7 @@ export const LANDING_VARIANTS: LandingVariant[] = [
     Component: lazy(() => import("./inverse")),
   },
   // ---------------------------------------------------------------------
-  // TOURNAMENT 2 (2026-08-06) — dimensions drawn from the vault's Taste
+  // TOURNAMENT 2 (2026-08-06) — dimensions drawn from the design taste
   // Library § "Marketing landing": proof placement (Rover) → hero inventory
   // realism (Turo) → section rhythm (TaskRabbit) → type discipline.
   // ---------------------------------------------------------------------

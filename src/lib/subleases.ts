@@ -1,7 +1,7 @@
 /**
  * Sublease terms — the structured half of a sublease post.
  *
- * Spec: vault `dormcheck/Reviews Subleases Services PRD.md` §5 Phase 2, plus the
+ * Spec: product spec §5 Phase 2, plus the
  * 2026-08-05 decision (`08 - Decisions Log`) that restored subleases behind a
  * verified-LISTER gate.
  *

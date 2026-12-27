@@ -40,7 +40,7 @@ export const WIDGET_FOOTER_LINK =
  *
  * Deliberately NO border, which is the non-obvious part. The first draft of this
  * was a bordered pseudo-button, but `border-border` measures 1.24:1 against
- * `card` in light and 1.39:1 in dark — `.claude/rules/design-system.md` says in
+ * `card` in light and 1.39:1 in dark — `the design system rules` says in
  * terms that the hairline is "a decorative ~1.1:1 boundary, so don't rely on it
  * alone where a boundary is essential", and on a button the boundary IS the
  * affordance. No neutral fill clears the 3:1 bar in both themes either

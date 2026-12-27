@@ -31,7 +31,7 @@
 --     invitation policies key on university_id and role.
 --
 -- EACH SWAP IS add-under-a-temp-name → VALIDATE → drop old → RENAME (the repo rule in
--- .claude/rules/supabase-backend.md): if the ADD fails the old constraint is still there,
+-- the backend rules): if the ADD fails the old constraint is still there,
 -- whether or not the runner wrapped this file in a transaction. VALIDATE cannot fail here —
 -- the old FK guarantees every referenced row exists — but the shape is kept so the file
 -- reads the same as every other constraint swap in the repo.

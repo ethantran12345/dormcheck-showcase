@@ -60,7 +60,7 @@ const NotificationsPage = lazy(() => import("@/pages/app/NotificationsPage"));
 const SchedulePage = lazy(() => import("@/pages/app/SchedulePage"));
 const CampusLivePage = lazy(() => import("@/pages/app/CampusLivePage"));
 /* No SafetyCenterPage route: the standalone /safety page was removed 2026-08-05
-   (vault `Reviews Subleases Services PRD.md` §5b). The CONTENT stayed -
+   (product spec §5b). The CONTENT stayed -
    `SafetyCenterContent` is rendered inline by SettingsView as the Support doc,
    reachable at SAFETY_CENTER_PATH. */
 

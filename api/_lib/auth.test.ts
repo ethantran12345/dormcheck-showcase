@@ -1,7 +1,7 @@
 /**
  * Unit tests for the server-side auth gate (api/_lib/auth.ts).
  *
- * These assert BEHAVIOR, in both directions (the vault's standing rule: a
+ * These assert BEHAVIOR, in both directions (the standing rule: a
  * guard must be proven to fire and to pass):
  *  - the domain allowlist rejects lookalike/suffix attacks and accepts tenants;
  *  - getAuthedUser fails closed on a missing/invalid token, a disallowed

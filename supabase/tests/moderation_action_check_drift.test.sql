@@ -85,7 +85,7 @@ WHERE conrelid = 'public.moderation_actions'::regclass
   AND conname = 'moderation_actions_action_check';
 
 -- 3. No leftover temp-named constraint from an interrupted add-under-a-temp-name
---    → VALIDATE → drop old → RENAME swap (the pattern .claude/rules/supabase-backend.md
+--    → VALIDATE → drop old → RENAME swap (the pattern the backend rules
 --    mandates instead of the bare drop/re-add 20260712220421 used).
 SELECT CASE
   WHEN count(*) = 0 THEN 'PASS no leftover moderation_actions_action_check_new'

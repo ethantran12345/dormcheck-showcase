@@ -8,7 +8,7 @@ import { User, UserCircle, Bell, Ban, LifeBuoy, Wrench, Trash2, Palette, ShieldC
  */
 /**
  * The Safety Center's only address. Its standalone `/safety` route was removed
- * 2026-08-05 (vault `Reviews Subleases Services PRD.md` §5b) - the CONTENT
+ * 2026-08-05 (product spec §5b) - the CONTENT
  * stayed and lives on as the Settings > Support doc, rendered inline by
  * `SettingsView` from `?doc=safety`. Anything that used to link to `/safety`
  * links here instead. It is also the concrete artifact for App Store guideline

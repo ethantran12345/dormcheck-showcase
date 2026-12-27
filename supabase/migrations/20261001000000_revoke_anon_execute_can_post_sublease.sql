@@ -24,7 +24,7 @@
 -- repaired repo: `supabase db reset` replays 20260907000000 verbatim and reopens
 -- the hole on every local stack, every CI replay, and any future environment.
 -- 20260907000000 is applied and is therefore NOT edited (see
--- .claude/rules/supabase-backend.md on in-place edits); this is the forward fix.
+-- the backend rules on in-place edits); this is the forward fix.
 --
 -- `authenticated` KEEPS EXECUTE deliberately. rls_marketplace_listings_insert and
 -- rls_marketplace_listings_update call this function as the invoker, so revoking

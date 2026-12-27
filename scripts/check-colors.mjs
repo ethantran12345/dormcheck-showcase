@@ -363,7 +363,7 @@ function contrastPairs(classString) {
 
 /**
  * RULE 8 waivers — the ONLY way a contrast failure is allowed to survive, and deliberately
- * not a baseline. CLAUDE.md's trunk rule already anticipates this case: a red gate is fixed
+ * not a baseline. The trunk rule already anticipates this case: a red gate is fixed
  * or reverted now, "unless another live lane owns the fix, which takes a named, expiring
  * waiver". This is that, for colour.
  *
@@ -693,14 +693,14 @@ if (hexViolations.length) {
 if (darkViolations.length) {
   failed = true;
   console.error(`\n❌ RULE 3 — new dark-blind green surface(s): a file's solid \`bg-/from-/to-malachite-*\` (no \`/opacity\`) count grew past scripts/color-dark-baseline.json. ${darkViolations.length} file(s):`);
-  for (const v of darkViolations.slice(0, 50)) console.error(`   ${v.file}  ${v.count} > ${v.allowed} allowed   (give the green a \`dark:\` variant, or make the surface neutral with a green accent — see .claude/rules/design-system.md)`);
+  for (const v of darkViolations.slice(0, 50)) console.error(`   ${v.file}  ${v.count} > ${v.allowed} allowed   (give the green a \`dark:\` variant, or make the surface neutral with a green accent — see the design system rules)`);
   if (darkViolations.length > 50) console.error(`   …and ${darkViolations.length - 50} more`);
 }
 
 if (shadowViolations.length) {
   failed = true;
   console.error(`\n❌ RULE 4 — new bare Tailwind elevation class(es): a file's \`shadow-sm|md|lg|xl\` count grew past scripts/shape-baseline.json. ${shadowViolations.length} file(s):`);
-  for (const v of shadowViolations.slice(0, 50)) console.error(`   ${v.file}  ${v.count} > ${v.allowed} allowed   (use an elevation tier: shadow-flat / shadow-raised / shadow-overlay — see .claude/rules/design-system.md)`);
+  for (const v of shadowViolations.slice(0, 50)) console.error(`   ${v.file}  ${v.count} > ${v.allowed} allowed   (use an elevation tier: shadow-flat / shadow-raised / shadow-overlay — see the design system rules)`);
   if (shadowViolations.length > 50) console.error(`   …and ${shadowViolations.length - 50} more`);
 }
 if (radiusViolations.length) {
@@ -775,7 +775,7 @@ if (liveContrastFails.length) {
 }
 
 if (failed) {
-  console.error('\nColor hygiene gate FAILED. See .claude/rules/design-system.md.\n');
+  console.error('\nColor hygiene gate FAILED. See the design system rules.\n');
   process.exit(1);
 }
 const darkDebtTotal = Object.values(darkDebtByFile).reduce((n, c) => n + c, 0);

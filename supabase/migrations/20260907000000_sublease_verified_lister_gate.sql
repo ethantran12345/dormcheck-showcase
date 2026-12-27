@@ -1,4 +1,4 @@
--- Subleases return behind a VERIFIED LISTER gate (vault `08 - Decisions Log`, 2026-08-05).
+-- Subleases return behind a VERIFIED LISTER gate (2026-08-05).
 --
 -- The decision is deliberately "verified lister", not "verified listing": we do not
 -- have a way to verify that a particular room exists, and pretending otherwise would

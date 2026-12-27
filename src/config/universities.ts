@@ -69,7 +69,7 @@ export const PITT: University = {
   campusCenter: [-79.956, 40.443],
   // Pitt stays on the reduced surface set (checklist, marketplace, messages).
   limitedSurfaces: true,
-  // ...except housing browse, restored 2026-08-05 per vault
+  // ...except housing browse, restored 2026-08-05 per the product spec,
   // `Reviews Subleases Services PRD.md` §5b. Dorm reviews are spec'd onto the
   // dorm detail portal, which sits behind showHousing; shipping them under the
   // master gate would ship a feature no student can reach. Unlocks /housing,

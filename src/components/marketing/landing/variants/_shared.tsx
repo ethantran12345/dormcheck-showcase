@@ -25,8 +25,7 @@ import { cn } from "@/lib/utils";
  * `TrustBullets`/`VTrustBand` (Rover — proof at the point of decision),
  * `VInventoryShelf` (Turo — render inventory instead of depicting the product),
  * and `VCounters` (TaskRabbit — category counters instead of a borrowed-logo
- * row). Sources: `the private strategy vault
- * Library.md` § "Marketing landing".
+ * row). Sources: the design reference library § "Marketing landing".
  *
  * These blocks are PARAMETERISED, not forked. Every variant composes the same
  * functions with a different `Rhythm`, and reuses `mockups.tsx` / `motion.tsx` /

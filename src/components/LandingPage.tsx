@@ -211,7 +211,7 @@ function ChatsBand() {
    student-verified. The layout does not come back speculatively: it returns only
    with real, attributable pilot quotes, and then it gets designed against that
    content rather than retrofitted to a shape built for placeholders.
-   See CLAUDE.md § Design system (never fabricate social proof). */
+   Never fabricate social proof. */
 
 /* ---------------- Audience router (slim doorways to the two audience pages) ---------------- */
 

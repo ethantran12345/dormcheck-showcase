@@ -40,7 +40,7 @@ const A11Y_ERROR_RULES = {
 };
 
 export default tseslint.config(
-  // .design-sync/ds-bundle*: design-system sync inputs and compiled bundles (see CLAUDE.md), not app code.
+  // .design-sync/ds-bundle*: design-system sync inputs and compiled bundles, not app code.
   // android/**/build: gitignored Gradle output (Capacitor's copied native-bridge.js etc.), not source.
   // supabase/.temp/** is a gitignored scratch dir written by `supabase start` (it contains a
   // bundled, minified edge-runtime index.ts worth ~187 lint errors). It belongs to the local

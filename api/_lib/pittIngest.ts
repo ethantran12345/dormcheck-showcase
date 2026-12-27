@@ -25,7 +25,7 @@ export interface SourceConfig {
  * The generated Database types do not know the campus_* tables yet: they are
  * created by migration 20261004000000, and src/integrations/supabase/types.ts is
  * regenerated only after a batch of migrations has been applied to prod (see
- * .claude/rules/supabase-backend.md). Until that regen lands, these handlers use
+ * the backend rules). Until that regen lands, these handlers use
  * an untyped schema and get their safety from the row interfaces declared
  * alongside each query instead. Scope is deliberately limited to the ingest.
  */

@@ -44,7 +44,7 @@ export function LegalUpdateNotice() {
       const { data, error } = await supabase
         .from('profiles')
         // Cast: generated types deliberately lag prod (see
-        // .claude/rules/supabase-backend.md), so this column is not in types.ts
+        // the backend rules), so this column is not in types.ts
         // until the next batched regen.
         .select('legal_notice_ack_version' as '*')
         .eq('id', userId!)

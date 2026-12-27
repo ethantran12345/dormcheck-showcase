@@ -241,7 +241,7 @@ function MarketplaceForDormWidget({
         // and a sublease in your own building is the single most relevant thing
         // it can show. The verified-lister gate lives on the WRITE path
         // (migration 20260907000000) — browsing is open to any signed-in student
-        // by decision (vault `08 - Decisions Log`, 2026-08-05).
+        // by decision (2026-08-05).
         .eq('status', 'available');
       if (needle) {
         // `%` and `_` are LIKE wildcards; a dorm called "Sutherland_East" must

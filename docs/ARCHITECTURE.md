@@ -17,13 +17,13 @@ written by a human and is the part worth reading.
 | Android (`android/app/build.gradle`) | 1.01 | `versionCode` 3 |
 <!-- /GENERATED:platform-versions -->
 
-Source of truth for system architecture. Feature-level detail lives in `docs/audits/*.md` (reconciled at the same commit unless noted).
+Source of truth for system architecture.
 
 ## 1. Overview
 
 DormCheck is a student housing and campus-life platform. The product is a Vite 8 + React 19 + TypeScript single-page app that talks directly to Supabase (Postgres, Auth, Realtime, Storage, Edge Functions) for most data operations. Transactional email, cron jobs, and some notification orchestration run on Vercel serverless functions in `/api`. The same web bundle ships inside a Capacitor 8 native wrapper for **both** iOS (`ios/`, app id `com.dormcheck.ios`) and Android (`android/`, app id `com.dormcheck.android`).
 
-**Multi-university, one schema.** The platform is no longer Pitt-only. There is a `universities` tenant registry and every campus-scoped row carries (or derives) a `university_id`; RLS keeps schools invisible to each other. Pitt is the pilot tenant, CMU is activated, and Carlow's activation is merged to `dev` (`20260921000000_activate_carlow_launch.sql`) but not yet applied to prod. Adding a school is a row in `universities`, never a new set of tables — there are no `pitt_*` tables and there never will be. **One read-side exception exists on `dev` and is not yet in prod:** `universities.marketplace_group` (`20260918000000`) lets co-located schools share marketplace READS while every write stays pinned to the author's own school — see `docs/schema-map.md` § "How the database is organized" and the 2026-08-16 entry in `docs/DECISIONS.md`. Full tenancy model: [`docs/schema-map.md`](schema-map.md) and [`docs/multi-university.md`](multi-university.md).
+**Multi-university, one schema.** The platform is no longer Pitt-only. There is a `universities` tenant registry and every campus-scoped row carries (or derives) a `university_id`; RLS keeps schools invisible to each other. Pitt is the pilot tenant, CMU is activated, and Carlow's activation is merged to `dev` (`20260921000000_activate_carlow_launch.sql`) but not yet applied to prod. Adding a school is a row in `universities`, never a new set of tables — there are no `pitt_*` tables and there never will be. **One read-side exception exists on `dev` and is not yet in prod:** `universities.marketplace_group` (`20260918000000`) lets co-located schools share marketplace READS while every write stays pinned to the author's own school. Full tenancy model: `supabase/registry/table-classification.json`.
 
 **Branches:** Active development on `dev`. Production web and native builds deploy from `main` (merge from `dev` only). iOS and Android work happens on `dev`, never a separate platform branch.
 
@@ -35,7 +35,7 @@ DormCheck is a student housing and campus-life platform. The product is a Vite 8
 Dormcheck/
 ├── android/                Capacitor Android project (Gradle, app id com.dormcheck.android)
 ├── api/                    Vercel serverless handlers; api/_lib/ shared, api/admin/, api/cron/
-├── docs/                   Internal audits and reference docs (this file, docs/audits/)
+├── docs/                   This file and screenshots
 ├── e2e/                    Playwright end-to-end specs
 ├── ios/                    Capacitor iOS project (Xcode, App/, CapApp-SPM/)
 ├── public/                 Static assets served by Vite
@@ -67,11 +67,10 @@ Dormcheck/
 ├── vercel.json             SPA rewrites, cache and security headers
 ├── vite.config.ts          Dev server (port 8080), @ alias, Capacitor base path
 ├── tailwind.config.ts      Reads src/design/tokens.json at build time (jiti)
-└── package.json            npm scripts for dev, build, test, lanes, native sync
+└── package.json            npm scripts for dev, build, test, native sync
 ```
 
-**Page/route zoning.** `src/pages/` is organized into the audience zones planned in
-[`docs/architecture-zones-and-admin-tiers.md`](architecture-zones-and-admin-tiers.md) — `app/` (the
+**Page/route zoning.** `src/pages/` is organized into audience zones: `app/` (the
 student product, the only zone the native builds ship), `auth/`, `marketing/`, `admin/`,
 `advertiser/`. Each zone has a matching route tree in `src/routes/`; `src/App.tsx` composes them.
 
@@ -172,7 +171,7 @@ Feature-heavy components (line counts at this commit):
 
 UI primitives live under `src/components/ui/` (shadcn/ui). Feature folders include `checklist/`, `dorm-portal/`, `marketplace/`, `roommate/`, `roommates/`, `explore/`, `my-home/`, `admin/`, `messages/`, `community/`, `nav/`, `pitt/`, `subleases/`.
 
-**Unwired surfaces:** the previously-orphaned `CampusMapPage.tsx` and `FindingRoommates.tsx` have been **deleted**; `/campus-map` no longer exists anywhere. Remaining unwired inventory: `docs/audits/orphan-unwired.md`.
+**Unwired surfaces:** the previously-orphaned `CampusMapPage.tsx` and `FindingRoommates.tsx` have been **deleted**; `/campus-map` no longer exists anywhere.
 
 ## 5. State and data fetching
 
@@ -184,7 +183,7 @@ UI primitives live under `src/components/ui/` (shadcn/ui). Feature folders inclu
 
 **Mutations:** mostly direct Supabase calls in components or hooks, with query invalidation afterward. Vercel `/api` POSTs go through `src/lib/apiPost.ts`, which attaches the user's JWT.
 
-**Realtime:** Supabase channels used for DMs, group messages, checklist sync, marketplace listing changes, ranking updates, and unread counts (see `useConversations`, `useChecklist`, `ChatPanel`, etc.; `docs/audits/realtime.md`).
+**Realtime:** Supabase channels used for DMs, group messages, checklist sync, marketplace listing changes, ranking updates, and unread counts (see `useConversations`, `useChecklist`, `ChatPanel`, etc.).
 
 **React context:** nested providers in `App.tsx` (outermost to innermost): `QueryClientProvider`, `AccessibilityProvider` (wraps `MotionConfig`, resolving reduced-motion from the user preference rather than hardcoding `"user"`), `TooltipProvider`, `BrowserRouter`, `AuthProvider`, `ThemeProvider` (inside router + auth: route-scoped theming, per-user preference), `UniversityProvider`, `AdminPreviewProvider`, `AdminUniversitySiloProvider`, `SetupModeProvider`, `ModalOverlayProvider`, `CollaborationProvider`, `ChatProvider`, `HousingSavedProvider`, `BookmarksProvider`. Sub-trees add `NavShellProvider`, `GlobalSearchProvider`, and `ScrollEngagementProvider`.
 
@@ -204,7 +203,7 @@ UI primitives live under `src/components/ui/` (shadcn/ui). Feature folders inclu
 | Server-side `/api` | `isAllowedEmailDomain()` (`api/_lib/auth.ts`, hand-synced mirror of `ALLOWED_EMAIL_DOMAINS`), called from `getAuthedUser()` | handlers that call `getAuthedUser()` |
 | Profile email immutability | `protect_profile_email()` trigger | `BEFORE UPDATE ON profiles`; blocks any change to `profiles.email` (does not re-validate the domain on other field updates) |
 
-There is **no** global email-domain gate after login (`ProtectedRoute` checks session only). Most `/api` handlers re-check the domain via `getAuthedUser()` (see table above); a handful of public/cron/no-auth endpoints (`contact`, `og-image`, `og-invite`, `unsubscribe`, `join-waitlist`, `events`, `auth-methods`, `cron/*`) don't call it because they aren't user-authenticated. Edge Functions verify JWT identity but do not re-check the email domain (see `docs/audits/auth-and-access.md`).
+There is **no** global email-domain gate after login (`ProtectedRoute` checks session only). Most `/api` handlers re-check the domain via `getAuthedUser()` (see table above); a handful of public/cron/no-auth endpoints (`contact`, `og-image`, `og-invite`, `unsubscribe`, `join-waitlist`, `events`, `auth-methods`, `cron/*`) don't call it because they aren't user-authenticated. Edge Functions verify JWT identity but do not re-check the email domain.
 
 **Admin RBAC (tiered, no longer a binary flag).** `profiles.role` is an `app_role` enum: `user` | `university_admin` | `superadmin`. `AuthProvider` exposes `role`, `universityId`, `isSuperAdmin`, `isUniversityAdmin`, `adminScopes`, and a legacy `isAdmin` (`role !== 'user'`). **`profiles.is_admin` is derived** — a trigger projects it from `profiles.role`, so direct writes to it are silently overwritten; always write `role`. Delegated capability scopes (`profiles.admin_scopes`) are checked client-side via `src/lib/adminScopes.ts`, which mirrors the DB helper `public.has_admin_scope` (`20260731020000`) — superadmins always pass. Superadmin-only routes are wrapped in `RequireSuperAdmin`; server-side, `admin-metrics` clamps the university param so a `university_admin` can only ever read their own school, and applies small-cell suppression to their view. The client checks remain UX; the DB/edge checks are the boundary.
 
@@ -218,7 +217,7 @@ There is **no** global email-domain gate after login (`ProtectedRoute` checks se
 
 ## 7. Data layer (Supabase)
 
-> Tenancy classification of every table (how each is scoped per university, classes A–F): [`docs/schema-map.md`](schema-map.md). This section groups the same tables by feature domain.
+> Tenancy classification of every table (how each is scoped per university, classes A–F): `supabase/registry/table-classification.json`. This section groups the same tables by feature domain.
 
 ### Main tables (by domain)
 
@@ -226,7 +225,7 @@ There is **no** global email-domain gate after login (`ProtectedRoute` checks se
 **99 base tables** in schema `public` (22 A + 17 B + 21 C + 10 D + 2 E + 27 F), plus 6 views. Counted from `supabase/registry/table-classification.json`, which `npm run test:db` keeps honest.
 <!-- /GENERATED:tables -->
 
-The authoritative inventory + per-table tenancy class is `supabase/registry/table-classification.json` (machine-readable; `npm run test:db` fails on an unregistered table) and its human-readable mirror [`docs/schema-map.md`](schema-map.md). Grouped by feature domain:
+The authoritative inventory + per-table tenancy class is `supabase/registry/table-classification.json` (machine-readable; `npm run test:db` fails on an unregistered table) and its human-readable mirror `supabase/registry/table-classification.json`. Grouped by feature domain:
 
 **Tenancy registry:** `universities` (the tenant registry — `is_active` gates signups, `marketplace_group` opts into shared marketplace reads), `university_resources` (**repo-dropped, prod-live**: `20260820030000_drop_university_resources.sql` is merged but its prod apply halted at the backup gate on 2026-08-03, so a clean local replay has no such table while prod still does), `academic_terms`, `schools` / `school_domains` / `school_directory` (pre-tenant reference data), `university_waitlist`, `university_admin_leads`.
 
@@ -256,7 +255,7 @@ The authoritative inventory + per-table tenancy class is `supabase/registry/tabl
 **6 views:** `marketplace_listings_contact`, `marketplace_public`, `public_profiles`, `roommate_profiles`, `roommate_search_posts_contact`, `seller_rating_stats`.
 <!-- /GENERATED:views -->
 
-- **`public_profiles`:** cross-user IDENTITY reads (DM/group/marketplace name + avatar). Since the Option B projection split (2026-07-20) it is a **`security_invoker` view over the read-only `profiles_public` projection table** (RLS: own row OR same-tenant OR — since `20260918000000`, on `dev` only — same `marketplace_group` via `shares_marketplace()`, OR superadmin; no opt-out filter, by decision, `docs/DECISIONS.md` 2026-08-16); this cleared its `security_definer_view` ERROR. Granted to `authenticated`/`service_role` only; revoked from `anon`. **3 columns exposed** (see below). Discovery/lifestyle data lives in **`roommate_profiles`** (36 columns, opt-out filtered + tenant-isolated; `security_invoker` view over `profiles_roommate`).
+- **`public_profiles`:** cross-user IDENTITY reads (DM/group/marketplace name + avatar). Since the Option B projection split (2026-07-20) it is a **`security_invoker` view over the read-only `profiles_public` projection table** (RLS: own row OR same-tenant OR — since `20260918000000`, on `dev` only — same `marketplace_group` via `shares_marketplace()`, OR superadmin; no opt-out filter, by decision); this cleared its `security_definer_view` ERROR. Granted to `authenticated`/`service_role` only; revoked from `anon`. **3 columns exposed** (see below). Discovery/lifestyle data lives in **`roommate_profiles`** (36 columns, opt-out filtered + tenant-isolated; `security_invoker` view over `profiles_roommate`).
 - **`marketplace_listings_contact`:** seller contact fields, gated to legitimate buyers.
 - **`roommate_search_posts_contact`:** the same pattern for roommate posts.
 - **`seller_rating_stats`:** aggregated seller rating stats.
@@ -274,13 +273,13 @@ The authoritative inventory + per-table tenancy class is `supabase/registry/tabl
 
 **Excluded (own-row via `profiles` RLS only):** `email`, `phone_number`, `venmo_username`, `zelle_info`, `is_admin`, `email_notifications`, `has_completed_onboarding`, `home_layout`, `current_floor`, `current_room`.
 
-Cross-user phone on listings uses `marketplace_listings.phone_number`. Adding any column to `public_profiles` without review exposes it app-wide. Full RLS posture: `docs/audits/security-posture.md`.
+Cross-user phone on listings uses `marketplace_listings.phone_number`. Adding any column to `public_profiles` without review exposes it app-wide.
 
 ### RLS posture (plain language)
 
 RLS is enabled on user-data tables. `profiles` SELECT is restricted to the authenticated user's own row; other users are read through `public_profiles` or dedicated RPCs. Group checklist and payment data require **accepted** group membership. Messaging inserts respect block lists and conversation-request gates. `master_housing` is publicly readable; updates require an admin role.
 
-**Tenant isolation** is the outer boundary and is enforced by RESTRICTIVE policies on `current_university_id()` for class-A roots (applied via `SELECT public.apply_tenant_isolation('public.<table>')`), inherited through the parent FK for class-B children, and derived from the owner's `profiles.university_id` for class-C user-owned rows. DMs and groups are **tenant-confined at creation** — no cross-campus edge can form, with one exception merged to `dev` and not yet applied to prod: `20260918000000` lets a 1:1 `conversations` row span two schools that share a `marketplace_group`, so a visible cross-school listing can be asked about. Consent is unchanged (`status` + `initiated_by` + `rls_conversations_insert_privacy_gate` still make it a request the recipient accepts), and group conversations were not widened. The six classes and every table's assignment: [`docs/schema-map.md`](schema-map.md).
+**Tenant isolation** is the outer boundary and is enforced by RESTRICTIVE policies on `current_university_id()` for class-A roots (applied via `SELECT public.apply_tenant_isolation('public.<table>')`), inherited through the parent FK for class-B children, and derived from the owner's `profiles.university_id` for class-C user-owned rows. DMs and groups are **tenant-confined at creation** — no cross-campus edge can form, with one exception merged to `dev` and not yet applied to prod: `20260918000000` lets a 1:1 `conversations` row span two schools that share a `marketplace_group`, so a visible cross-school listing can be asked about. Consent is unchanged (`status` + `initiated_by` + `rls_conversations_insert_privacy_gate` still make it a request the recipient accepts), and group conversations were not widened. The six classes and every table's assignment: `supabase/registry/table-classification.json`.
 
 **Marketplace pre-moderation (`20260719150000`).** A new listing is inserted as `status='pending_review'` and is hidden until it clears the pipeline; a status guard exempts `service_role` so only moderation can promote it. A blunt weapons/drugs/adult keyword block (`reject_prohibited_listing()` trigger) runs at INSERT, before a listing ever exists. See the `moderate-listing` edge function below.
 
@@ -409,7 +408,7 @@ therefore deliberately absent from this table.
 
 Outcomes map to listing status: approve → `available`, hold → `under_review`, reject → `rejected`. Admin surfaces for the held queue live at `/admin/reports` (`AutoHeldListingsPanel`).
 
-Detail: `docs/audits/edge-functions.md`.
+
 
 ### Storage buckets
 
@@ -428,7 +427,7 @@ Detail: `docs/audits/edge-functions.md`.
 | `templates` | Admin-only broadcast/email template assets; 15 MB cap + MIME allowlist (hardened for advisor finding #43) |
 | `dm-photos` | DM chat photos (`20260825000000`). Public-read like the other display buckets — a deliberate, stated tradeoff, since the app has no URL-signing path; writes are confined to the sender's own `<uid>/` prefix. 10 MB cap + image-only MIME list. Probe: `supabase/tests/dm_message_metadata_and_photos.test.sql` |
 
-All wired *public* upload paths use `getPublicUrl`; `listing-verifications` is the exception and is read only through signed URLs. Detail: `docs/audits/storage-buckets.md`.
+All wired *public* upload paths use `getPublicUrl`; `listing-verifications` is the exception and is read only through signed URLs.
 
 ### Vercel `/api` handlers
 
@@ -470,7 +469,7 @@ All mutation/email handlers verify JWT via `api/_lib/auth.ts` (`getAuthedUser`).
 | `og-invite.ts` | Dynamic OG tags for invite links (`/roommates/invite/:code`, `/rankings/invite/:code` via `vercel.json` rewrites); injects per-invite meta into the deployed `index.html`; generic card, never group membership |
 | `og-image.ts` | `@vercel/og` edge function rendering the 1200×630 branded invite card (`?kind=&dorm=`) |
 
-Detail: `docs/audits/api-surface.md`. Vite dev server does not serve `/api`; use `vercel dev` locally.
+ Vite dev server does not serve `/api`; use `vercel dev` locally.
 
 ## 8. Data flow diagram
 
@@ -578,7 +577,7 @@ flowchart TB
 
 **Routing:** dorm URLs use kebab-case slugs from `dormSlugFromName()` in `src/lib/dormSlug.ts`.
 
-**Feature gating:** `LIMITED_SURFACES = true` in `src/lib/featureFlags.ts` drives the gate (renamed from `PHASE_1_ONLY` 2026-08-06 — pure rename, the pilot the old name named is gone), and the derived flags `SHOW_HOUSING` / `SHOW_ROOMMATES` remain `!LIMITED_SURFACES`. Housing is nonetheless reachable in practice: Pitt carries the per-surface override `features: { showHousing: true }` in `src/config/universities.ts`, so the dorm portal and its reviews open while Roommates/Map/Rankings/Saved Dorms stay off. Admins can toggle full app preview via `AdminPreviewContext` (`localStorage` key `dc_admin_full_app_preview`); `resolveFeatureFlags()` requires `isAdmin` AND the toggle for `showFullApp`. Three surfaces sit on their own flags and no longer follow the master gate: `SHOW_CONFIRMED_ROOMMATES` (invite/accept groups + checklist integration — roommate *browsing* stays gated), `SHOW_BUILDING_CHATS` (building and floor chats in the Your Dorm hub — general group chats stay gated), and `I18N_LANGUAGE_PICKER`. Other independent gates: `SHOW_STUDENT_BUSINESSES = false`. (`SHOW_LANDING_TESTIMONIALS` was removed 2026-08-02 together with the placeholder-quote section it gated — fabricated social proof does not get a flag.) Detail: `docs/audits/feature-flags-phase-1.md`.
+**Feature gating:** `LIMITED_SURFACES = true` in `src/lib/featureFlags.ts` drives the gate (renamed from `PHASE_1_ONLY` 2026-08-06 — pure rename, the pilot the old name named is gone), and the derived flags `SHOW_HOUSING` / `SHOW_ROOMMATES` remain `!LIMITED_SURFACES`. Housing is nonetheless reachable in practice: Pitt carries the per-surface override `features: { showHousing: true }` in `src/config/universities.ts`, so the dorm portal and its reviews open while Roommates/Map/Rankings/Saved Dorms stay off. Admins can toggle full app preview via `AdminPreviewContext` (`localStorage` key `dc_admin_full_app_preview`); `resolveFeatureFlags()` requires `isAdmin` AND the toggle for `showFullApp`. Three surfaces sit on their own flags and no longer follow the master gate: `SHOW_CONFIRMED_ROOMMATES` (invite/accept groups + checklist integration — roommate *browsing* stays gated), `SHOW_BUILDING_CHATS` (building and floor chats in the Your Dorm hub — general group chats stay gated), and `I18N_LANGUAGE_PICKER`. Other independent gates: `SHOW_STUDENT_BUSINESSES = false`. (`SHOW_LANDING_TESTIMONIALS` was removed 2026-08-02 together with the placeholder-quote section it gated — fabricated social proof does not get a flag.)
 
 **Amazon affiliate:** product links must include `tag=dormcheck-20` (see `src/lib/amazonAffiliateUrl.ts`).
 
@@ -592,20 +591,18 @@ flowchart TB
 
 **Other large files:** `ChecklistExploreTab.tsx` (~2,243), `useChecklist.ts` (~1,723), `StudentSetupsTab.tsx` (~1,696), `HousingRankingsContent.tsx` (~1,671), `ChatPanel.tsx` (~1,619), `MapView.tsx` (~1,617), `MoveInJourney.tsx` (~1,546), `Auth.tsx` (~1,514, native/web fork), `OnboardingIntro.tsx` (~1,314), `BottomNav.tsx` (~1,129).
 
-**Orphan surfaces:** `CampusMapPage.tsx`, `/campus-map`, and `FindingRoommates.tsx` were deleted and are no longer debt. One legacy table with no client consumer remains: `saved_subleases`. (`favorite_listings`, `saved_roommates` and `saved_roommate_posts` were listed here as surviving debt but were in fact dropped in `20260613260000_teardown_dining_and_legacy_orphans` — that debt is already paid.) See `docs/audits/orphan-unwired.md`.
+**Orphan surfaces:** `CampusMapPage.tsx`, `/campus-map`, and `FindingRoommates.tsx` were deleted and are no longer debt. One legacy table with no client consumer remains: `saved_subleases`. (`favorite_listings`, `saved_roommates` and `saved_roommate_posts` were listed here as surviving debt but were in fact dropped in `20260613260000_teardown_dining_and_legacy_orphans` — that debt is already paid.)
 
-**Client-only gates:** UI admin checks, feature flags, and email-domain enforcement on auth pages are not authorization. Internet-reachable endpoints must re-verify JWT and business rules (`docs/security-todo.md`). Note also that `profiles.is_admin` is a *derived* projection of `profiles.role` — writing it directly is silently reverted.
+**Client-only gates:** UI admin checks, feature flags, and email-domain enforcement on auth pages are not authorization. Internet-reachable endpoints must re-verify JWT and business rules. Note also that `profiles.is_admin` is a *derived* projection of `profiles.role` — writing it directly is silently reverted.
 
 **Typecheck baseline is noisy:** `tsc -b` carries a large pre-existing error count on `dev`. The real blocking gates are `build`, `lint`, and `test`; compare against the baseline rather than expecting zero.
 
 **public_profiles exposure:** intentional cross-user read surface, identity-only (id, full_name, avatar_url). New columns on `profiles` do not automatically belong on the view; confirm exposure before adding. Social handles were removed from it (`20260814000000`) — they flow through `roommate_profiles` only.
 
-**Realtime channel proliferation:** many ad hoc channel names across hooks and components; duplicate subscriptions possible on heavy pages (`docs/audits/realtime.md`).
+**Realtime channel proliferation:** many ad hoc channel names across hooks and components; duplicate subscriptions possible on heavy pages.
 
-**iOS push entitlements are now split by configuration:** Debug uses `App/App.entitlements` (`aps-environment = development`), Release uses `App/AppRelease.entitlements` (`production`). The edge `APNS_ENV` still **defaults to `sandbox`** when unset, so the environment variable must be set explicitly for production APNs (`docs/audits/capacitor-native.md`).
+**iOS push entitlements are now split by configuration:** Debug uses `App/App.entitlements` (`aps-environment = development`), Release uses `App/AppRelease.entitlements` (`production`). The edge `APNS_ENV` still **defaults to `sandbox`** when unset, so the environment variable must be set explicitly for production APNs.
 
 **Sparse TODO/FIXME in src:** broader debt is structural (file size, unwired UI) rather than marked TODOs.
 
 **Pre-existing build noise:** Vite chunk size warnings after production build are known and not treated as failures.
-
-**Audit index:** per-feature shipped state in `docs/audits/_coverage.md`. Security RLS/RPC detail in `docs/audits/security-posture.md`.

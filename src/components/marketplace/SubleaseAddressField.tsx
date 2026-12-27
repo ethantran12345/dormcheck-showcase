@@ -166,7 +166,7 @@ export function SubleaseAddressField({
           role="listbox"
           aria-label={t('marketplace:sublease.addressSuggestions')}
           // `shadow-overlay` is the elevation tier for a floating menu, not a
-          // bare `shadow-md` — see .claude/rules/design-system.md. Radius is
+          // bare `shadow-md` — see the design system rules. Radius is
           // `rounded-card`, matching every other popover surface.
           className="absolute z-50 mt-1 w-full overflow-hidden rounded-card border border-border bg-popover shadow-overlay"
           // Keeps the input's blur from tearing the list down before the click's

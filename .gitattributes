@@ -24,7 +24,6 @@
 *.tsx      text eol=lf
 *.sh       text eol=lf
 *.bash     text eol=lf
-.githooks/* text eol=lf
 
 # Windows batch files are stored LF like everything else but CHECKED OUT as CRLF.
 # cmd.exe's parser is not reliably LF-tolerant — a label or goto in an LF-only .bat can

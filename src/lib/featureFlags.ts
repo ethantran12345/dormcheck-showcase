@@ -17,7 +17,7 @@ export const SHOW_STUDENT_BUSINESSES = false;
  * and Saved Dorms are engagement features that need a userbase we do not have
  * yet. Housing is deliberately NOT in that set any more — it is restored
  * per-tenant via `features: { showHousing: true }` so dorm reviews are
- * reachable (vault `Reviews Subleases Services PRD.md` §5b).
+ * reachable (product spec §5b).
  */
 export const LIMITED_SURFACES = true;
 
@@ -26,7 +26,7 @@ export const SHOW_HOUSING = !LIMITED_SURFACES; // dorm explore, /campus, /housin
 export const SHOW_ROOMMATES = !LIMITED_SURFACES; // /roommates*, finding posts, liked/saved
 
 /**
- * Marketplace post types (vault `Reviews Subleases Services PRD.md` §5 Phase 2).
+ * Marketplace post types (product spec §5 Phase 2).
  * One post flow and one feed serve every type; these are the global defaults a
  * university can override individually via `universities.feature_flags`.
  *

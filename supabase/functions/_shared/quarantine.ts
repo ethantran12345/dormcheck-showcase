@@ -1,6 +1,6 @@
 /**
  * Quarantine bookkeeping for rejected images (BA-07,
- * docs/audits/backend-audit-2026-09-06.md; vault "CSAM Compliance Scope 2026-08-06").
+ * docs/audits/backend-audit-2026-09-06.md).
  *
  * THE RULE. 18 U.S.C. § 2258A(h), as amended by the REPORT Act (2024-05-07),
  * treats a CyberTipline report as a request to preserve the reported content for

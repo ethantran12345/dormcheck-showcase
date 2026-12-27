@@ -121,7 +121,7 @@ export function SafetyCenterContent() {
 }
 
 /* The standalone page shell that used to back the `/safety` route was removed
-   2026-08-05 with the route itself (vault `Reviews Subleases Services PRD.md`
+   2026-08-05 with the route itself (product spec
    §5b). `SafetyCenterContent` above is the surviving export: SettingsView
    renders it inline as the Settings > Support doc, which is now the Safety
    Center's only home (see SAFETY_CENTER_PATH). The content is the concrete

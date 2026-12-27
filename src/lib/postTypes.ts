@@ -3,7 +3,7 @@ import type { FeatureFlags } from '@/hooks/useFeatureFlags';
 /**
  * The marketplace post-type registry — one flow, one feed.
  *
- * Spec: vault `dormcheck/Reviews Subleases Services PRD.md` §5 Phase 2. Three
+ * Spec: product spec §5 Phase 2. Three
  * more post types are landing (sublease, request help, offer help); building
  * each against its own creation page would mean four flows to rewrite later.
  * So the type is DATA: the create flow branches its schema off this registry

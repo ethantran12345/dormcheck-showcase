@@ -38,9 +38,6 @@ Ethan Tran designed and built DormCheck end to end as a solo founder. Claude was
   table, so each university's data stays scoped to its own students.
 - The infrastructure around it: transactional email, push notifications, image moderation,
   CI gates, release tooling, and test suites at every layer.
-- The development workflow: a set of AI coding agents (Claude Code and Claude in Xcode)
-  working in parallel under enforced lanes, gates, and a shared written journal. See
-  [CLAUDE.md](CLAUDE.md).
 
 ## Architecture
 
@@ -56,11 +53,11 @@ Some details worth looking at:
 
 - **Multi-tenancy in the database.** Every table is classified in
   `supabase/registry/table-classification.json` by how it is scoped to a university, and
-  restrictive RLS policies enforce that scope. A CI check fails if a new table is missing
+  restrictive RLS policies enforce that scope. A database test fails if a new table is missing
   from the registry or lacks policy coverage.
 - **University email gating in four synced layers:** form validation, a client-side
-  guard, a Postgres trigger, and the API. See `.claude/rules/auth-gating.md`.
-- **Tests at each layer:** 169 unit test files (Vitest), 50 pgTAP database test files,
+  guard, a Postgres trigger, and the API.
+- **Tests at each layer:** 153 unit test files (Vitest; the full project had 169), 50 pgTAP database test files,
   32 Playwright end-to-end specs, and Edge Functions driven over HTTP against a local
   stack with mutation checks that prove each probe still catches its bug.
 - **Migrations as history:** 222 forward-only SQL migrations, with a preflight script
@@ -79,9 +76,8 @@ supabase/functions   Edge Functions
 supabase/tests       pgTAP database tests
 ios/  android/       Capacitor native shells
 e2e/                 Playwright specs
-scripts/             Dev tooling: lanes, gates, seeding, release
-docs/                Architecture and workflow docs
-docs/ci-workflows/   The CI pipelines (kept inert in this showcase)
+scripts/             Dev tooling: checks, seeding, native builds
+docs/                Architecture write-up and screenshots
 ```
 
 ## Running it locally
